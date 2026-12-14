@@ -1,6 +1,6 @@
 export type UpdateEvent =
-| 'event-0'  
-| 'event-1';
+  | "transactions-changed"
+  | "categories-changed";
 
 type EventCallback = () => void;
 
@@ -18,18 +18,11 @@ class EventUpdater {
     if (!callbacks) return;
 
     callbacks.delete(callback);
-
-    if (!callbacks.size) {
-      this.callbacks.delete(event);
-    } else {
-      this.callbacks.set(event, callbacks);
-    }
+    if (!callbacks.size) this.callbacks.delete(event);
   }
 
   fire(event: UpdateEvent) {
-    const callbacks = this.callbacks.get(event);
-    if (!callbacks) return;
-    callbacks.forEach((cb) => cb());
+    this.callbacks.get(event)?.forEach((callback) => callback());
   }
 }
 

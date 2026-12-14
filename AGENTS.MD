@@ -200,6 +200,8 @@ The intended flow is:
 - Avoid unnecessary global state.
 - Handle loading, empty and error states in the UI.
 - Ensure forms provide sensible validation and feedback.
+- Keep components scoped and small; each component should have its own folder with the .tsx and .scss files
+- Use scss modules to keep styles scoped to each component
 
 ## Database and security
 

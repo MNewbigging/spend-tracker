@@ -1,0 +1,8 @@
+.mappingField { display: flex; flex-direction: column; gap: 5px; color: #5d6a61; font-size: 10px; font-weight: 600; }
+.mappingRole, .mappingSourceLabel { color: #88948b; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
+.mappingName { color: #2d3a31; font-size: 12px; font-weight: 700; }
+.mappingDetail { min-height: 14px; margin-bottom: 3px; color: #7a877e; font-size: 9px; font-weight: 400; line-height: 1.5; }
+.mappingDetail code { color: #43624c; font: 600 9px 'Consolas', 'Courier New', monospace; }
+.mappingSourceLabel { margin-top: 3px; color: #56705d; }
+.mappingField select { width: 100%; height: 39px; border: 1px solid #e1e7e2; border-radius: 7px; outline: 0; padding: 0 10px; color: #354239; background: #fff; font-size: 11px; }
+.mappingField select:focus { border-color: #769a7c; box-shadow: 0 0 0 3px #eaf2ec; }

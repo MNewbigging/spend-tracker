@@ -1,0 +1,19 @@
+.topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 max(6.2vw, 28px); background: #fff; border-bottom: 1px solid #eff1ef; }
+.brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; font: 800 17px 'Avenir Next', Avenir, 'Segoe UI', sans-serif; letter-spacing: -.7px; }
+.brandLight { color: #8a968d; font-weight: 500; }
+.brandMark { display: flex; align-items: end; gap: 3px; height: 25px; padding: 4px 5px; border-radius: 8px; background: #eaf1ec; }
+.brandMark span { display: block; width: 4px; border-radius: 4px; background: var(--green); }
+.brandMark span:nth-child(1) { height: 8px; opacity: .55; }
+.brandMark span:nth-child(2) { height: 13px; opacity: .78; }
+.brandMark span:nth-child(3) { height: 17px; }
+.topbarNote { display: flex; gap: 9px; align-items: center; color: #77847b; font-size: 12px; font-weight: 500; }
+.statusDot { width: 7px; height: 7px; border-radius: 50%; background: #7aaf88; box-shadow: 0 0 0 3px #eef6ef; }
+
+@media (max-width: 760px) {
+  .topbar { height: 64px; padding: 0 20px; }
+  .topbarNote { font-size: 10px; }
+}
+@media (max-width: 460px) {
+  .topbarNote { gap: 6px; font-size: 0; }
+  .statusDot { width: 8px; height: 8px; }
+}

@@ -1,0 +1,9 @@
+.row:hover { background: #fcfdfc; }
+.row td { padding: 14px 20px; border-top: 1px solid #f0f2f0; color: #435047; font-size: 11px; }
+.dateCell { width: 125px; color: #7e8b82 !important; white-space: nowrap; }
+.descriptionCell { min-width: 210px; font-weight: 600; }
+.tableCategory { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #e9eeea; border-radius: 20px; padding: 5px 9px; color: #627168; font-size: 10px; white-space: nowrap; }
+.tableCategory span { width: 6px; height: 6px; border-radius: 50%; background: #8cae92; }
+.amountCell { color: #344239 !important; font-weight: 600; text-align: right; white-space: nowrap; }
+.amountPositive { color: #598765 !important; }
+@media (max-width: 460px) { .row td { padding-right: 13px; padding-left: 13px; } }

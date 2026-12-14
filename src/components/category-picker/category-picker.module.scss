@@ -1,0 +1,23 @@
+.categoryPanel { padding: 3px 0; }
+.categoryPrompt { margin: 0 0 5px; font: 700 14px 'Avenir Next', Avenir, 'Segoe UI', sans-serif; }
+.categoryHint { margin: 0 0 15px; color: #849087; font-size: 11px; }
+.categoryGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.categoryButton { min-height: 47px; display: flex; align-items: center; gap: 10px; border: 1px solid #e7ebe7; border-radius: 8px; padding: 0 11px; color: #3d4a41; background: #fff; cursor: pointer; text-align: left; font: 600 11px 'Segoe UI', sans-serif; transition: border .16s ease, background .16s ease, transform .16s ease; }
+.categoryButton:hover { transform: translateY(-1px); border-color: #b7cbbb; background: #fbfdfb; }
+.categorySymbol { display: grid; flex: 0 0 25px; place-items: center; width: 25px; height: 25px; border-radius: 7px; color: #52775d; background: #eef4ef; font-size: 10px; font-weight: 700; }
+.tone1 .categorySymbol { color: #a47b4b; background: #f8f1e8; }
+.tone2 .categorySymbol { color: #68819a; background: #eff3f7; }
+.tone3 .categorySymbol { color: #8c6f8c; background: #f5eff5; }
+.tone4 .categorySymbol { color: #9d6c5e; background: #f8efec; }
+.tone5 .categorySymbol { color: #738356; background: #f1f4e9; }
+.categoryArrow { margin-left: auto; color: #a2ada4; font-size: 12px; }
+.addCategory { border-style: dashed; color: #62736a; background: #fafcfb; }
+.addCategory:hover { border-color: #95ad99; }
+.addSymbol { color: var(--green); background: #eaf2ec; font-size: 17px; font-weight: 400; }
+
+@media (max-width: 760px) { .categoryPanel { padding: 0; } }
+@media (max-width: 460px) {
+  .categoryGrid { gap: 7px; }
+  .categoryButton { min-height: 44px; gap: 7px; padding: 0 8px; font-size: 10px; }
+  .categorySymbol { flex-basis: 23px; width: 23px; height: 23px; }
+}

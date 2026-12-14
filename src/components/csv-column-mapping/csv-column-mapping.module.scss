@@ -1,0 +1,41 @@
+.mappingSection { border: 1px solid #e6ebe6; border-radius: 15px; padding: 25px; background: #fff; box-shadow: 0 7px 25px #213b2709; }
+.mappingTitleRow { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.mappingTitleRow .eyebrow { margin-bottom: 6px; }
+.mappingTitleRow h2 { margin: 0; font-family: 'Avenir Next', Avenir, 'Segoe UI', sans-serif; font-size: 24px; letter-spacing: -.8px; }
+.eyebrow { margin: 0 0 10px; color: #849087; font: 700 10px 'Segoe UI', sans-serif; letter-spacing: 1.55px; }
+.fileName { max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid #e6ebe7; border-radius: 20px; padding: 6px 10px; color: #768279; font-size: 10px; }
+.mappingIntro { max-width: 720px; margin: 11px 0 18px; color: #66746b; font-size: 12px; line-height: 1.65; }
+.headerRowToggle { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 19px; color: #617067; font-size: 11px; cursor: pointer; }
+.headerRowToggle input { accent-color: var(--green); }
+.mappingFields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; padding: 17px; border: 1px solid #edf0ed; border-radius: 10px; background: #fafcfb; }
+.amountLayoutField { display: flex; flex-direction: column; justify-content: start; gap: 5px; padding: 12px; border: 1px dashed #dfe7e0; border-radius: 8px; color: #5d6a61; background: #fff; font-size: 10px; font-weight: 600; }
+.mappingRole { color: #88948b; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
+.mappingName { color: #2d3a31; font-size: 12px; font-weight: 700; }
+.mappingDetail { min-height: 14px; margin-bottom: 2px; color: #7a877e; font-size: 9px; font-weight: 400; line-height: 1.5; }
+.amountLayoutField select { width: 100%; height: 39px; border: 1px solid #e1e7e2; border-radius: 7px; outline: 0; padding: 0 10px; color: #354239; background: #fff; font-size: 11px; }
+.amountLayoutField select:focus { border-color: #769a7c; box-shadow: 0 0 0 3px #eaf2ec; }
+.csvPreview { overflow: hidden; margin-top: 20px; border: 1px solid #e8ece8; border-radius: 10px; }
+.previewHeading { display: flex; align-items: center; justify-content: space-between; padding: 13px 15px; border-bottom: 1px solid #edf0ed; }
+.previewHeading h3 { margin: 0 0 3px; font-family: 'Avenir Next', Avenir, 'Segoe UI', sans-serif; font-size: 12px; }
+.previewHeading p { margin: 0; color: #8a958d; font-size: 10px; }
+.previewHeading > span { color: #859188; font-size: 10px; white-space: nowrap; }
+.tableScroll { overflow-x: auto; }
+.csvPreview table { width: 100%; border-collapse: collapse; text-align: left; }
+.csvPreview th { max-width: 220px; overflow: hidden; padding: 12px 20px; color: #96a098; background: #fbfcfb; font-size: 8px; letter-spacing: 1px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.csvPreview td { max-width: 220px; overflow: hidden; padding: 14px 20px; border-top: 1px solid #f0f2f0; color: #435047; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.errorMessage { margin: 12px 0 0 !important; color: #a33d35 !important; font-size: 12px !important; line-height: 1.5; }
+.mappingActions { display: flex; justify-content: end; gap: 9px; margin-top: 20px; }
+.primaryButton, .secondaryButton { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid transparent; border-radius: 8px; padding: 0 17px; cursor: pointer; font: 600 12px 'Segoe UI', sans-serif; }
+.primaryButton { color: #fff; background: var(--green); box-shadow: 0 5px 12px #315b4826; }
+.primaryButton:hover { background: var(--green-dark); }
+.secondaryButton { color: #526057; background: white; border-color: #e0e6e1; }
+
+@media (max-width: 760px) { .mappingSection { padding: 19px; } }
+@media (max-width: 460px) {
+  .mappingSection { padding: 16px; }
+  .mappingTitleRow { align-items: start; flex-direction: column; }
+  .mappingTitleRow h2 { font-size: 21px; }
+  .mappingFields { grid-template-columns: 1fr; padding: 13px; }
+  .mappingActions { flex-direction: column-reverse; }
+  .mappingActions button { width: 100%; }
+}
