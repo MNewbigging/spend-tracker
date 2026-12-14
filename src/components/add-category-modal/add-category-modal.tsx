@@ -30,7 +30,6 @@ export function AddCategoryModal({ onClose, onCreate }: AddCategoryModalProps) {
     <div className={styles.backdrop} onMouseDown={handleBackdropMouseDown}>
       <section className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="category-modal-title">
         <button className={styles.closeButton} aria-label="Close" onClick={onClose}>×</button>
-        <span className={styles.modalIcon} aria-hidden="true">+</span>
         <h2 id="category-modal-title">Add a category</h2>
         <p className={styles.description}>Create a category that fits how your household spends.</p>
         <form onSubmit={handleSubmit}>
