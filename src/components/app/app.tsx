@@ -1,7 +1,6 @@
-import { useState, type ChangeEvent } from "react";
+import { useState } from "react";
 import { appState } from "../../app-state";
 import type { CsvColumnMapping, CsvImportDraft } from "../../models/csv-import";
-import type { Transaction } from "../../models/transaction";
 import { useEventUpdater } from "../hooks/use-event-updater";
 import { AppHeader } from "../app-header/app-header";
 import { CsvColumnMappingPanel } from "../csv-column-mapping/csv-column-mapping";
@@ -60,14 +59,6 @@ export function App() {
     setColumnMapping((current) => ({ ...current, [field]: value === "" ? null : Number(value) }));
   }
 
-  function handleCategorise(categoryId: string) {
-    if (currentTransaction) appState.transactions.categoriseCurrent(categoryId);
-  }
-
-  function handleAddCategory(name: string) {
-    return appState.categories.add(name);
-  }
-
   function handleHeaderRowChange(hasHeaders: boolean) {
     setHasHeaderRow(hasHeaders);
     setColumnMapping(hasHeaders ? pendingCsv?.suggestedMapping ?? emptyColumnMapping : emptyColumnMapping);
@@ -104,8 +95,8 @@ export function App() {
             transaction={currentTransaction}
             current={progress.current}
             total={progress.total}
-            onCategorise={handleCategorise}
-            onAddCategory={handleAddCategory}
+            onCategorise={(categoryId) => appState.transactions.categoriseCurrent(categoryId)}
+            onAddCategory={(name) => appState.categories.add(name)}
           />
         )}
 

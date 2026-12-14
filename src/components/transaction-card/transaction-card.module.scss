@@ -1,14 +1,9 @@
 .transactionCard { display: flex; min-height: 270px; flex-direction: column; border: 1px solid #e7ebe7; border-radius: 14px; padding: 23px 25px 0; background: white; box-shadow: 0 6px 20px #213b2710; }
 .cardTop { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.transactionType { display: inline-flex; align-items: center; gap: 7px; color: #8a958d; font-size: 8px; font-weight: 700; letter-spacing: 1.2px; }
-.typeDot { width: 7px; height: 7px; border-radius: 50%; background: #9bb9a0; }
 .transactionDate { color: #869189; font-size: 11px; }
 .transactionCard h3 { margin: 31px 0 8px; font-family: 'Avenir Next', Avenir, 'Segoe UI', sans-serif; font-size: 19px; line-height: 1.35; letter-spacing: -.5px; overflow-wrap: anywhere; }
 .transactionAmount { margin: 0; color: #35443a; font: 700 28px 'Avenir Next', Avenir, 'Segoe UI', sans-serif; letter-spacing: -1px; }
 .amountPositive { color: #598765; }
-.cardBottomNote { display: flex; align-items: center; gap: 7px; margin: auto -25px 0; padding: 13px 25px; border-top: 1px solid #f0f2f0; color: #99a29c; font-size: 10px; }
-.tinyLock { font-size: 13px; }
-
 @media (max-width: 760px) {
   .transactionCard { min-height: 235px; }
   .transactionCard h3 { margin-top: 24px; }

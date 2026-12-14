@@ -31,7 +31,7 @@ export function AddCategoryModal({ onClose, onCreate }: AddCategoryModalProps) {
       <section className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="category-modal-title">
         <button className={styles.closeButton} aria-label="Close" onClick={onClose}>×</button>
         <span className={styles.modalIcon} aria-hidden="true">+</span>
-        <p className={styles.eyebrow}>MAKE IT YOURS</p><h2 id="category-modal-title">Add a category</h2>
+        <h2 id="category-modal-title">Add a category</h2>
         <p className={styles.description}>Create a category that fits how your household spends.</p>
         <form onSubmit={handleSubmit}>
           <label htmlFor="category-name">Category name</label>

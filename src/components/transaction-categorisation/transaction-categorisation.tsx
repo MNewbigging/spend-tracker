@@ -19,7 +19,7 @@ export function TransactionCategorisation({ categories, transaction, current, to
   return (
     <section className={styles.reviewSection}>
       <div className={styles.sectionHeading}>
-        <div><p className={styles.eyebrow}>IMPORT REVIEW</p><h2>Choose a category</h2></div>
+        <h2>Choose a category</h2>
         <span className={styles.progressCount}>{current} <span>of</span> {total}</span>
       </div>
       <div className={styles.progressTrack} role="progressbar" aria-label="Transactions categorised" aria-valuemin={0} aria-valuemax={total} aria-valuenow={current - 1}>

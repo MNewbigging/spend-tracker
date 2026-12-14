@@ -1,7 +1,5 @@
 .welcomeCard { position: relative; display: flex; min-height: 362px; align-items: center; overflow: hidden; border: 1px solid #e6ebe6; border-radius: 18px; background: linear-gradient(112deg, #f8faf8 0%, #f4f8f4 54%, #eef5ef 100%); }
 .welcomeCopy { position: relative; z-index: 1; width: 55%; padding: 46px 0 46px 7.2%; }
-.stepLabel { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; color: #809087; font-size: 9px; font-weight: 700; letter-spacing: 1.35px; }
-.stepNumber { display: grid; place-items: center; width: 27px; height: 27px; border: 1px solid #d7e2d9; border-radius: 50%; color: var(--green); font-size: 9px; letter-spacing: 0; }
 .welcomeCopy h2 { max-width: 400px; margin: 0 0 13px; font-family: 'Avenir Next', Avenir, 'Segoe UI', sans-serif; font-size: clamp(25px, 3vw, 34px); line-height: 1.2; letter-spacing: -1.25px; }
 .welcomeCopy > p:not(.errorMessage) { max-width: 395px; margin-bottom: 24px; color: #738078; font-size: 13px; line-height: 1.75; }
 .primaryButton { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid transparent; border-radius: 8px; padding: 0 17px; color: #fff; background: var(--green); box-shadow: 0 5px 12px #315b4826; cursor: pointer; font: 600 12px 'Segoe UI', sans-serif; transition: background .16s ease, transform .16s ease; }
@@ -14,7 +12,6 @@
 .orbitOne { width: 340px; height: 340px; right: 17px; top: 22px; }
 .orbitTwo { width: 260px; height: 260px; right: 57px; top: 62px; border-style: dashed; opacity: .85; }
 .artCard { position: absolute; display: flex; flex-direction: column; width: 190px; height: 174px; right: 125px; top: 92px; border: 1px solid #e6ece6; border-radius: 13px; padding: 20px; background: #fff; transform: rotate(-4deg); box-shadow: 0 15px 40px #315b4817; }
-.artCardLabel { color: #94a198; font-size: 8px; font-weight: 700; letter-spacing: 1.3px; }
 .artCardValue { margin-top: 14px; color: #3b5545; font: 700 27px 'Avenir Next', Avenir, 'Segoe UI', sans-serif; letter-spacing: -1px; }
 .artCardRule { width: 100%; height: 1px; margin-top: 13px; background: #edf0ed; }
 .artBars { display: flex; align-items: end; gap: 8px; height: 32px; margin-top: 10px; }

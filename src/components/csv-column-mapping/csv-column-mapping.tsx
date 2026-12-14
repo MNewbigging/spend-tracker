@@ -33,7 +33,7 @@ export function CsvColumnMappingPanel({
   return (
     <section className={styles.mappingSection}>
       <div className={styles.mappingTitleRow}>
-        <div><p className={styles.eyebrow}>CSV COLUMN SETUP</p><h2>Match your columns</h2></div>
+        <h2>Match your columns</h2>
         <span className={styles.fileName}>{draft.sourceFile}</span>
       </div>
       <p className={styles.mappingIntro}>Match each app field to the CSV column that contains its value. The field name and format are shown first; each dropdown lists the columns found in your file.</p>

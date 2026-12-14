@@ -13,7 +13,7 @@ export function ImportCompleteTable({ transactions, categories }: ImportComplete
     <section className={styles.completeSection}>
       <div className={styles.completeBanner}>
         <span className={styles.completeCheck} aria-hidden="true">✓</span>
-        <div><p className={styles.eyebrow}>IMPORT REVIEW COMPLETE</p><h2>Everything has a category</h2></div>
+        <h2>Everything has a category</h2>
         <span className={styles.completeTotal}>{transactions.length} transactions</span>
       </div>
       <div className={styles.tableCard}>
