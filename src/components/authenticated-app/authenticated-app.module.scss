@@ -1,0 +1,10 @@
+.mainContent { max-width: 1180px; padding: 52px 32px 90px; margin: 0 auto; }
+.errorBanner { margin: 0 0 22px; color: #a23838; font-size: 13px; }
+
+@media (max-width: 760px) {
+  .mainContent { padding: 38px 20px 60px; }
+}
+
+@media (max-width: 460px) {
+  .mainContent { padding-right: 15px; padding-left: 15px; }
+}
