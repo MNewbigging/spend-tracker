@@ -1,0 +1,13 @@
+.periodCard { display: flex; align-items: center; justify-content: center; gap: 24px; min-height: 108px; margin-top: 25px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.periodLabel { min-width: 260px; text-align: center; }
+.periodLabel span { color: var(--muted); font-size: 12px; font-weight: 600; }
+.periodLabel h2 { margin: 5px 0 0; color: var(--ink); font: 700 23px 'Avenir Next', Avenir, 'Segoe UI', sans-serif; letter-spacing: -.5px; }
+.navButton { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid #e1e8e2; border-radius: 50%; background: #fff; color: var(--green); font-size: 26px; line-height: 1; cursor: pointer; }
+.navButton:hover { background: #f1f6f1; }
+
+@media (max-width: 520px) {
+  .periodCard { gap: 12px; min-height: 94px; padding: 15px 12px; }
+  .periodLabel { min-width: 0; flex: 1; }
+  .periodLabel h2 { font-size: 18px; }
+  .navButton { width: 36px; height: 36px; }
+}

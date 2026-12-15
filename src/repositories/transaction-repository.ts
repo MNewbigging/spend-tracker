@@ -12,6 +12,7 @@ export interface TransactionRepository {
   getActiveImportBatch(userId: string): Promise<ImportBatchSummary | null>;
   getLatestCompletedImportBatch(userId: string): Promise<ImportBatchSummary | null>;
   getBatchTransactions(userId: string, batchId: string, sourceFile: string | null): Promise<Transaction[]>;
+  getTransactionsForDateRange(userId: string, startDate: string, endDate: string): Promise<Transaction[]>;
   updateCategory(userId: string, transactionId: string, categoryId: string): Promise<void>;
   completeImportBatch(userId: string, batchId: string): Promise<void>;
 }

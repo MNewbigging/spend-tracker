@@ -102,17 +102,27 @@ export class SupabaseTransactionRepository implements TransactionRepository {
       if (page.length < pageSize) break;
     }
 
-    return rows.map((row) => ({
-      id: row.id,
-      date: row.transaction_date,
-      description: row.description,
-      amountPence: row.amount_pence,
-      categoryId: row.category_id,
-      source: row.source,
-      sourceFile,
-      importBatchId: row.import_batch_id,
-      sourceRowNumber: row.source_row_number,
-    }));
+    return rows.map((row) => toTransaction(row, sourceFile));
+  }
+
+  async getTransactionsForDateRange(userId: string, startDate: string, endDate: string): Promise<Transaction[]> {
+    const rows: TransactionRow[] = [];
+    const pageSize = 1000;
+    for (let offset = 0; ; offset += pageSize) {
+      const { data, error } = await supabase
+        .from("transactions")
+        .select("id, transaction_date, description, amount_pence, category_id, source, import_batch_id, source_row_number")
+        .eq("user_id", userId)
+        .gte("transaction_date", startDate)
+        .lte("transaction_date", endDate)
+        .order("transaction_date", { ascending: false })
+        .range(offset, offset + pageSize - 1);
+      if (error) throw error;
+      const page = (data ?? []) as TransactionRow[];
+      rows.push(...page);
+      if (page.length < pageSize) break;
+    }
+    return rows.map((row) => toTransaction(row, null));
   }
 
   async updateCategory(userId: string, transactionId: string, categoryId: string): Promise<void> {
@@ -139,4 +149,18 @@ export class SupabaseTransactionRepository implements TransactionRepository {
     if (error) throw error;
     if (!data) throw new Error("This import batch could not be completed.");
   }
+}
+
+function toTransaction(row: TransactionRow, sourceFile: string | null): Transaction {
+  return {
+    id: row.id,
+    date: row.transaction_date,
+    description: row.description,
+    amountPence: row.amount_pence,
+    categoryId: row.category_id,
+    source: row.source,
+    sourceFile,
+    importBatchId: row.import_batch_id,
+    sourceRowNumber: row.source_row_number,
+  };
 }

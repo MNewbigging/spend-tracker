@@ -8,6 +8,10 @@
 .brandMark span:nth-child(3) { height: 17px; }
 .topbarNote { display: flex; gap: 9px; align-items: center; color: #77847b; font-size: 12px; font-weight: 500; }
 .statusDot { width: 7px; height: 7px; border-radius: 50%; background: #7aaf88; box-shadow: 0 0 0 3px #eef6ef; }
+.appNavigation { display: flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid #edf1ed; border-radius: 10px; background: #f8faf8; }
+.appNavigation button { padding: 8px 15px; border: 0; border-radius: 7px; background: transparent; color: #718076; font-size: 12px; font-weight: 650; cursor: pointer; }
+.appNavigation button:hover { color: var(--green); }
+.appNavigation .activeNavigation { background: #fff; color: var(--green); box-shadow: 0 1px 4px rgba(30, 51, 36, .1); }
 .accountActions { display: flex; align-items: center; gap: 18px; }
 .userEmail { max-width: 240px; overflow: hidden; color: #77847b; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 .signOutButton { padding: 8px 12px; border: 1px solid #dce4dd; border-radius: 8px; background: #fff; color: var(--green); font-size: 12px; font-weight: 650; cursor: pointer; }
@@ -16,13 +20,17 @@
 @media (max-width: 760px) {
   .topbar { height: 64px; padding: 0 20px; }
   .topbarNote { font-size: 10px; }
+  .appNavigation button { padding: 7px 12px; }
   .accountActions { gap: 10px; }
   .userEmail { max-width: 135px; font-size: 11px; }
   .signOutButton { padding: 7px 9px; }
 }
 @media (max-width: 460px) {
+  .topbar { height: auto; min-height: 64px; flex-wrap: wrap; gap: 9px; padding: 10px 15px; }
   .topbarNote { gap: 6px; font-size: 0; }
   .statusDot { width: 8px; height: 8px; }
+  .appNavigation { order: 3; flex-basis: 100%; justify-content: center; }
+  .appNavigation button { flex: 1; }
   .accountActions { gap: 8px; }
   .userEmail { max-width: 92px; font-size: 10px; }
 }

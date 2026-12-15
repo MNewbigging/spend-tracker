@@ -1,8 +1,8 @@
 import { useEffect, useReducer } from "react";
 import { eventUpdater, UpdateEvent } from "../../event-updater";
 
-export function useEventUpdater(...events: UpdateEvent[]) {
-  const [, forceUpdate] = useReducer((x) => x + 1, 0);
+export function useEventUpdater(...events: UpdateEvent[]): number {
+  const [version, forceUpdate] = useReducer((x) => x + 1, 0);
 
   useEffect(() => {
     // On first mount, subscribe to the event
@@ -14,4 +14,6 @@ export function useEventUpdater(...events: UpdateEvent[]) {
       events.forEach((event) => eventUpdater.off(event, forceUpdate));
     };
   }, [...events]);
+
+  return version;
 }

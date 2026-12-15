@@ -1,0 +1,21 @@
+.settingsCard { padding: 24px; border: 1px solid var(--line); border-radius: 15px; background: #fff; }
+.settingsCard h2 { margin: 0; color: var(--ink); font: 700 18px 'Avenir Next', Avenir, 'Segoe UI', sans-serif; letter-spacing: -.35px; }
+.settingsCard > p { margin: 8px 0 18px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.settingsCard form { display: flex; align-items: end; gap: 10px; flex-wrap: wrap; }
+.settingsCard label { display: grid; gap: 6px; color: #536157; font-size: 12px; font-weight: 650; }
+.settingsCard input { width: 88px; height: 40px; padding: 0 10px; border: 1px solid #dce4dd; border-radius: 8px; color: var(--ink); }
+.rangeDivider { padding-bottom: 12px; color: var(--muted); font-size: 12px; }
+.saveButton { min-height: 40px; padding: 0 13px; border: 0; border-radius: 8px; background: var(--green); color: white; font-size: 12px; font-weight: 650; cursor: pointer; }
+.saveButton:disabled { opacity: .65; cursor: wait; }
+.settingsCard .hint { margin: 14px 0 0; font-size: 11px; }
+.settingsCard .errorMessage, .settingsCard .successMessage { margin: 12px 0 0; font-size: 12px; }
+.settingsCard .errorMessage { color: #a23838; }
+.settingsCard .successMessage { color: #315b48; }
+
+@media (max-width: 520px) {
+  .settingsCard { padding: 20px 17px; }
+  .settingsCard form { gap: 8px; }
+  .settingsCard label { flex: 1; }
+  .settingsCard input { width: 100%; }
+  .saveButton { width: 100%; margin-top: 4px; }
+}

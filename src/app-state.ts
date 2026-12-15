@@ -2,6 +2,7 @@ import { HouseholdSettingsService } from "./services/household-settings-service"
 import { AuthService } from "./services/auth-service";
 import { CategoryService } from "./services/category-service";
 import { CsvImportService } from "./services/csv-import-service";
+import { HistoryService } from "./services/history-service";
 import { TransactionService } from "./services/transaction-service";
 import { SupabaseAuthRepository } from "./repositories/supabase-auth-repository";
 import { SupabaseCategoryRepository } from "./repositories/supabase-category-repository";
@@ -14,12 +15,15 @@ class AppState {
   readonly imports = new CsvImportService();
   readonly transactions: TransactionService;
   readonly householdSettings: HouseholdSettingsService;
+  readonly history: HistoryService;
 
   constructor() {
+    const transactionRepository = new SupabaseTransactionRepository();
     this.auth = new AuthService(new SupabaseAuthRepository());
     this.categories = new CategoryService(new SupabaseCategoryRepository(), this.auth);
-    this.transactions = new TransactionService(new SupabaseTransactionRepository(), this.auth);
+    this.transactions = new TransactionService(transactionRepository, this.auth);
     this.householdSettings = new HouseholdSettingsService(new SupabaseHouseholdSettingsRepository(), this.auth);
+    this.history = new HistoryService(transactionRepository, this.auth, this.categories, this.householdSettings);
   }
 
   async loadUserData(): Promise<void> {

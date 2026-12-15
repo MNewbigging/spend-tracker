@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { appState } from "../../app-state";
 import type { CsvColumnMapping, CsvImportDraft } from "../../models/csv-import";
 import { useEventUpdater } from "../hooks/use-event-updater";
-import { AppHeader } from "../app-header/app-header";
+import { AppHeader, type AppView } from "../app-header/app-header";
 import { CsvColumnMappingPanel } from "../csv-column-mapping/csv-column-mapping";
 import { CsvUploadPanel } from "../csv-upload-panel/csv-upload-panel";
+import { HistoryPage } from "../history-page/history-page";
 import { ImportCompleteTable } from "../import-complete-table/import-complete-table";
 import { PageHeading } from "../page-heading/page-heading";
 import { SignInPanel } from "../sign-in-panel/sign-in-panel";
@@ -32,6 +33,7 @@ export function App() {
   const [isImporting, setIsImporting] = useState(false);
   const [isSavingCategory, setIsSavingCategory] = useState(false);
   const [categorisationError, setCategorisationError] = useState("");
+  const [activeView, setActiveView] = useState<AppView>("import");
   const [importError, setImportError] = useState("");
   const [pendingCsv, setPendingCsv] = useState<CsvImportDraft | null>(null);
   const [columnMapping, setColumnMapping] = useState<CsvColumnMapping>(emptyColumnMapping);
@@ -48,6 +50,7 @@ export function App() {
     setHasHeaderRow(true);
     setImportError("");
     setCategorisationError("");
+    setActiveView("import");
   }, [userId]);
 
   useEffect(() => {
@@ -183,6 +186,8 @@ export function App() {
         userEmail={currentUser?.email ?? undefined}
         isSigningOut={isSigningOut}
         onSignOut={userId ? () => { void handleSignOut(); } : undefined}
+        activeView={activeView}
+        onNavigate={userId ? setActiveView : undefined}
       />
       <main className={styles.mainContent}>
         {!authInitialized && <StatusMessage>Connecting to your account…</StatusMessage>}
@@ -208,43 +213,46 @@ export function App() {
 
         {authInitialized && userId && loadedUserId === userId && !isLoadingData && !dataError && (
           <>
-            <PageHeading sourceFile={currentTransaction?.sourceFile ?? transactions[0]?.sourceFile ?? null} />
+            {activeView === "import" && <>
+              <PageHeading sourceFile={currentTransaction?.sourceFile ?? transactions[0]?.sourceFile ?? null} />
 
-            {!currentTransaction && !pendingCsv && (
-              <CsvUploadPanel hasTransactions={transactions.length > 0} error={importError} onSelectFile={handleFileSelected} />
-            )}
+              {!currentTransaction && !pendingCsv && (
+                <CsvUploadPanel hasTransactions={transactions.length > 0} error={importError} onSelectFile={handleFileSelected} />
+              )}
 
-            {pendingCsv && (
-              <CsvColumnMappingPanel
-                draft={pendingCsv}
-                mapping={columnMapping}
-                hasHeaderRow={hasHeaderRow}
-                error={importError}
-                isProcessing={isImporting}
-                onMappingChange={handleMappedColumnChange}
-                onAmountModeChange={(amountMode) => setColumnMapping((current) => ({ ...current, amountMode }))}
-                onHeaderRowChange={handleHeaderRowChange}
-                onCancel={handleCancelImportMapping}
-                onContinue={() => { void handleStartImport(); }}
-              />
-            )}
+              {pendingCsv && (
+                <CsvColumnMappingPanel
+                  draft={pendingCsv}
+                  mapping={columnMapping}
+                  hasHeaderRow={hasHeaderRow}
+                  error={importError}
+                  isProcessing={isImporting}
+                  onMappingChange={handleMappedColumnChange}
+                  onAmountModeChange={(amountMode) => setColumnMapping((current) => ({ ...current, amountMode }))}
+                  onHeaderRowChange={handleHeaderRowChange}
+                  onCancel={handleCancelImportMapping}
+                  onContinue={() => { void handleStartImport(); }}
+                />
+              )}
 
-            {currentTransaction && (
-              <TransactionCategorisation
-                categories={categories}
-                transaction={currentTransaction}
-                current={progress.current}
-                total={progress.total}
-                isUpdating={isSavingCategory}
-                error={categorisationError}
-                onCategorise={handleCategorise}
-                onAddCategory={(name) => appState.categories.add(name)}
-              />
-            )}
+              {currentTransaction && (
+                <TransactionCategorisation
+                  categories={categories}
+                  transaction={currentTransaction}
+                  current={progress.current}
+                  total={progress.total}
+                  isUpdating={isSavingCategory}
+                  error={categorisationError}
+                  onCategorise={handleCategorise}
+                  onAddCategory={(name) => appState.categories.add(name)}
+                />
+              )}
 
-            {transactions.length > 0 && progress.complete && (
-              <ImportCompleteTable transactions={transactions} categories={categories} />
-            )}
+              {transactions.length > 0 && progress.complete && (
+                <ImportCompleteTable transactions={transactions} categories={categories} />
+              )}
+            </>}
+            {activeView === "history" && <HistoryPage />}
           </>
         )}
       </main>
