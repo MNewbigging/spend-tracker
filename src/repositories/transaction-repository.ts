@@ -15,4 +15,5 @@ export interface TransactionRepository {
   getTransactionsForDateRange(userId: string, startDate: string, endDate: string): Promise<Transaction[]>;
   updateCategory(userId: string, transactionId: string, categoryId: string): Promise<void>;
   completeImportBatch(userId: string, batchId: string): Promise<void>;
+  cancelImportBatch(userId: string, batchId: string): Promise<void>;
 }

@@ -12,10 +12,13 @@ interface TransactionCategorisationProps {
   onCategorise: (categoryId: string) => Promise<void>;
   onAddCategory: (name: string) => Promise<Category>;
   isUpdating: boolean;
+  isCancellingImport: boolean;
   error: string;
+  cancelError: string;
+  onCancelImport: () => void;
 }
 
-export function TransactionCategorisation({ categories, transaction, current, total, onCategorise, onAddCategory, isUpdating, error }: TransactionCategorisationProps) {
+export function TransactionCategorisation({ categories, transaction, current, total, onCategorise, onAddCategory, isUpdating, isCancellingImport, error, cancelError, onCancelImport }: TransactionCategorisationProps) {
   const percentComplete = total > 0 ? ((current - 1) / total) * 100 : 0;
 
   return (
@@ -29,9 +32,16 @@ export function TransactionCategorisation({ categories, transaction, current, to
       </div>
       <div className={styles.reviewLayout}>
         <TransactionCard transaction={transaction} />
-        <CategoryPicker categories={categories} onSelect={(categoryId) => { void onCategorise(categoryId); }} onAddCategory={onAddCategory} isSelecting={isUpdating} />
+        <CategoryPicker categories={categories} onSelect={(categoryId) => { void onCategorise(categoryId); }} onAddCategory={onAddCategory} isSelecting={isUpdating || isCancellingImport} />
       </div>
       {error && <p className={styles.errorMessage} role="alert">{error}</p>}
+      {cancelError && <p className={styles.errorMessage} role="alert">{cancelError}</p>}
+      <div className={styles.cancelImportActions}>
+        <button type="button" className={styles.cancelImportButton} onClick={onCancelImport} disabled={isUpdating || isCancellingImport}>
+          {isCancellingImport ? "Cancelling import…" : "Cancel this import"}
+        </button>
+        <span>This removes all transactions from this CSV, including ones already categorised.</span>
+      </div>
     </section>
   );
 }

@@ -107,7 +107,7 @@ export function AppSession({ children }: AppSessionProps) {
         isSigningOut={isSigningOut}
         onSignOut={user ? () => { void signOut(); } : undefined}
       />
-      <main className={styles.mainContent}>
+      <main className={`${styles.mainContent} ${authInitialized && !user ? styles.signInContent : ""}`}>
         {!authInitialized && <div className={styles.statusCard} aria-live="polite">Connecting to your account…</div>}
 
         {authInitialized && !user && (

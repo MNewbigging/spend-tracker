@@ -103,6 +103,19 @@ export class TransactionService {
     eventUpdater.fire("transactions-changed");
   }
 
+  async cancelCurrentImport(): Promise<void> {
+    const batchId = this.currentBatchId;
+    if (!batchId || !this.getCurrent()) {
+      throw new Error("There is no import in progress to cancel.");
+    }
+
+    await this.repository.cancelImportBatch(this.auth.requireUserId(), batchId);
+    this.transactions = [];
+    this.currentBatchId = null;
+    this.stagedImport = null;
+    await this.load();
+  }
+
   getAll(): Transaction[] {
     return this.transactions.map((transaction) => ({ ...transaction }));
   }

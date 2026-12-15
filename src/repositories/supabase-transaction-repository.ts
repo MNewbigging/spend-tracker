@@ -149,6 +149,19 @@ export class SupabaseTransactionRepository implements TransactionRepository {
     if (error) throw error;
     if (!data) throw new Error("This import batch could not be completed.");
   }
+
+  async cancelImportBatch(userId: string, batchId: string): Promise<void> {
+    const { data, error } = await supabase
+      .from("import_batches")
+      .delete()
+      .eq("user_id", userId)
+      .eq("id", batchId)
+      .eq("status", "categorising")
+      .select("id")
+      .maybeSingle();
+    if (error) throw error;
+    if (!data) throw new Error("This import is no longer in progress and could not be cancelled.");
+  }
 }
 
 function toTransaction(row: TransactionRow, sourceFile: string | null): Transaction {

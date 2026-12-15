@@ -5,7 +5,6 @@ import { useEventUpdater } from "../hooks/use-event-updater";
 import { CsvColumnMappingPanel } from "../csv-column-mapping/csv-column-mapping";
 import { CsvUploadPanel } from "../csv-upload-panel/csv-upload-panel";
 import { ImportCompleteTable } from "../import-complete-table/import-complete-table";
-import { PageHeading } from "../page-heading/page-heading";
 import { TransactionCategorisation } from "../transaction-categorisation/transaction-categorisation";
 import styles from "./transaction-import-page.module.scss";
 
@@ -22,7 +21,9 @@ export function TransactionImportPage() {
   useEventUpdater("transactions-changed", "categories-changed");
   const [isImporting, setIsImporting] = useState(false);
   const [isSavingCategory, setIsSavingCategory] = useState(false);
+  const [isCancellingImport, setIsCancellingImport] = useState(false);
   const [categorisationError, setCategorisationError] = useState("");
+  const [cancelImportError, setCancelImportError] = useState("");
   const [importError, setImportError] = useState("");
   const [pendingCsv, setPendingCsv] = useState<CsvImportDraft | null>(null);
   const [columnMapping, setColumnMapping] = useState<CsvColumnMapping>(emptyColumnMapping);
@@ -79,6 +80,25 @@ export function TransactionImportPage() {
     }
   }
 
+  async function handleCancelCurrentImport() {
+    if (isCancellingImport || isSavingCategory) return;
+    const confirmed = window.confirm(
+      "Cancel this import? All transactions from this CSV will be removed, including any you have already categorised.",
+    );
+    if (!confirmed) return;
+
+    setCancelImportError("");
+    setIsCancellingImport(true);
+    try {
+      await appState.transactions.cancelCurrentImport();
+      setCategorisationError("");
+    } catch (error) {
+      setCancelImportError(readError(error, "We couldn't cancel this import."));
+    } finally {
+      setIsCancellingImport(false);
+    }
+  }
+
   function handleMappedColumnChange(field: keyof Omit<CsvColumnMapping, "amountMode">, value: string) {
     setColumnMapping((current) => ({ ...current, [field]: value === "" ? null : Number(value) }));
   }
@@ -100,8 +120,6 @@ export function TransactionImportPage() {
 
   return (
     <section className={styles.importPage}>
-      <PageHeading sourceFile={currentTransaction?.sourceFile ?? transactions[0]?.sourceFile ?? null} />
-
       {!currentTransaction && !pendingCsv && (
         <CsvUploadPanel hasTransactions={transactions.length > 0} error={importError} onSelectFile={handleFileSelected} />
       )}
@@ -128,7 +146,10 @@ export function TransactionImportPage() {
           current={progress.current}
           total={progress.total}
           isUpdating={isSavingCategory}
+          isCancellingImport={isCancellingImport}
           error={categorisationError}
+          cancelError={cancelImportError}
+          onCancelImport={() => { void handleCancelCurrentImport(); }}
           onCategorise={handleCategorise}
           onAddCategory={(name) => appState.categories.add(name)}
         />

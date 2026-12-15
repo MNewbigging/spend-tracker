@@ -7,9 +7,15 @@
 .progressTrack span { display: block; height: 100%; border-radius: inherit; background: #78a483; transition: width .25s ease; }
 .reviewLayout { display: grid; grid-template-columns: minmax(270px, .88fr) minmax(350px, 1.12fr); gap: 22px; align-items: stretch; }
 .errorMessage { margin: 15px 0 0; color: #a23838; font-size: 13px; }
+.cancelImportActions { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
+.cancelImportButton { min-height: 38px; border: 1px solid #e0e6e1; border-radius: 8px; padding: 0 13px; color: #526057; background: #fff; cursor: pointer; font: 600 12px 'Segoe UI', sans-serif; }
+.cancelImportButton:hover:not(:disabled) { border-color: #c8d4ca; background: #f8faf8; }
+.cancelImportButton:disabled { cursor: wait; opacity: .65; }
+.cancelImportActions > span { color: #7a877e; font-size: 11px; line-height: 1.5; }
 
 @media (max-width: 760px) {
   .reviewSection { margin-top: 35px; }
   .reviewLayout { grid-template-columns: 1fr; gap: 21px; }
 }
 @media (max-width: 460px) { .sectionHeading h2 { font-size: 22px; } }
+@media (max-width: 460px) { .cancelImportActions { align-items: flex-start; flex-direction: column; gap: 8px; } }

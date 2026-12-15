@@ -9,4 +9,5 @@
 
 @media (max-width: 460px) {
   .mainContent { padding-right: 15px; padding-left: 15px; }
+  .mainContent.signInContent { padding: 8vh 15px calc(24px + env(safe-area-inset-bottom)); }
 }

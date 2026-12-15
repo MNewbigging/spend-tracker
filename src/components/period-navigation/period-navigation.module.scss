@@ -1,4 +1,4 @@
-.periodCard { display: flex; align-items: center; justify-content: center; gap: 24px; min-height: 108px; margin-top: 25px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.periodCard { display: flex; align-items: center; justify-content: center; gap: 24px; min-height: 108px; margin-top: 0; padding: 18px 22px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
 .periodLabel { min-width: 260px; text-align: center; }
 .periodLabel span { color: var(--muted); font-size: 12px; font-weight: 600; }
 .periodLabel h2 { margin: 5px 0 0; color: var(--ink); font: 700 23px 'Avenir Next', Avenir, 'Segoe UI', sans-serif; letter-spacing: -.5px; }

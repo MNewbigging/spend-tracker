@@ -45,12 +45,7 @@ export function HistoryPage() {
 
   return (
     <section className={styles.historyPage}>
-      <div className={styles.pageHeading}>
-        <div>
-          <h1>Spending history</h1>
-          <p>Browse transactions by your household’s pay period.</p>
-        </div>
-      </div>
+      <h1 className={styles.visuallyHidden}>Spending history</h1>
 
       {error && (
         <div className={styles.errorCard}>
@@ -60,7 +55,7 @@ export function HistoryPage() {
       )}
 
       {period && !error && (
-        <>
+        <div className={styles.historyContent}>
           <PeriodNavigation label={period.label} offset={periodOffset} onChange={setPeriodOffset} />
 
           <div className={styles.summaryGrid} aria-label="Pay period totals">
@@ -79,7 +74,7 @@ export function HistoryPage() {
           </div>
 
           <HistoryTransactionTable transactions={period.transactions} periodLabel={period.label} />
-        </>
+        </div>
       )}
 
       {isLoading && <div className={styles.loadingCard} aria-live="polite">Loading transactions…</div>}
