@@ -9,6 +9,7 @@ interface CsvColumnMappingPanelProps {
   mapping: CsvColumnMapping;
   hasHeaderRow: boolean;
   error: string;
+  isProcessing: boolean;
   onMappingChange: (field: MappableField, value: string) => void;
   onAmountModeChange: (amountMode: CsvColumnMapping["amountMode"]) => void;
   onHeaderRowChange: (hasHeaderRow: boolean) => void;
@@ -21,6 +22,7 @@ export function CsvColumnMappingPanel({
   mapping,
   hasHeaderRow,
   error,
+  isProcessing,
   onMappingChange,
   onAmountModeChange,
   onHeaderRowChange,
@@ -119,8 +121,8 @@ export function CsvColumnMappingPanel({
       </div>
       {error && <p className={styles.errorMessage} role="alert">{error}</p>}
       <div className={styles.mappingActions}>
-        <button className={styles.secondaryButton} onClick={onCancel}>Cancel</button>
-        <button className={styles.primaryButton} onClick={onContinue}>Continue to categorising</button>
+        <button className={styles.secondaryButton} onClick={onCancel} disabled={isProcessing}>Cancel</button>
+        <button className={styles.primaryButton} onClick={onContinue} disabled={isProcessing}>{isProcessing ? "Saving transactions…" : "Continue to categorising"}</button>
       </div>
     </section>
   );

@@ -9,11 +9,13 @@ interface TransactionCategorisationProps {
   transaction: Transaction;
   current: number;
   total: number;
-  onCategorise: (categoryId: string) => void;
-  onAddCategory: (name: string) => Category;
+  onCategorise: (categoryId: string) => Promise<void>;
+  onAddCategory: (name: string) => Promise<Category>;
+  isUpdating: boolean;
+  error: string;
 }
 
-export function TransactionCategorisation({ categories, transaction, current, total, onCategorise, onAddCategory }: TransactionCategorisationProps) {
+export function TransactionCategorisation({ categories, transaction, current, total, onCategorise, onAddCategory, isUpdating, error }: TransactionCategorisationProps) {
   const percentComplete = total > 0 ? ((current - 1) / total) * 100 : 0;
 
   return (
@@ -27,8 +29,9 @@ export function TransactionCategorisation({ categories, transaction, current, to
       </div>
       <div className={styles.reviewLayout}>
         <TransactionCard transaction={transaction} />
-        <CategoryPicker categories={categories} onSelect={onCategorise} onAddCategory={onAddCategory} />
+        <CategoryPicker categories={categories} onSelect={(categoryId) => { void onCategorise(categoryId); }} onAddCategory={onAddCategory} isSelecting={isUpdating} />
       </div>
+      {error && <p className={styles.errorMessage} role="alert">{error}</p>}
     </section>
   );
 }

@@ -1,6 +1,8 @@
 export type UpdateEvent =
+  | "auth-changed"
   | "transactions-changed"
-  | "categories-changed";
+  | "categories-changed"
+  | "household-settings-changed";
 
 type EventCallback = () => void;
 

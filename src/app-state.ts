@@ -1,11 +1,40 @@
+import { HouseholdSettingsService } from "./services/household-settings-service";
+import { AuthService } from "./services/auth-service";
 import { CategoryService } from "./services/category-service";
 import { CsvImportService } from "./services/csv-import-service";
 import { TransactionService } from "./services/transaction-service";
+import { SupabaseAuthRepository } from "./repositories/supabase-auth-repository";
+import { SupabaseCategoryRepository } from "./repositories/supabase-category-repository";
+import { SupabaseHouseholdSettingsRepository } from "./repositories/supabase-household-settings-repository";
+import { SupabaseTransactionRepository } from "./repositories/supabase-transaction-repository";
 
 class AppState {
-  readonly categories = new CategoryService();
+  readonly auth: AuthService;
+  readonly categories: CategoryService;
   readonly imports = new CsvImportService();
-  readonly transactions = new TransactionService();
+  readonly transactions: TransactionService;
+  readonly householdSettings: HouseholdSettingsService;
+
+  constructor() {
+    this.auth = new AuthService(new SupabaseAuthRepository());
+    this.categories = new CategoryService(new SupabaseCategoryRepository(), this.auth);
+    this.transactions = new TransactionService(new SupabaseTransactionRepository(), this.auth);
+    this.householdSettings = new HouseholdSettingsService(new SupabaseHouseholdSettingsRepository(), this.auth);
+  }
+
+  async loadUserData(): Promise<void> {
+    await Promise.all([
+      this.categories.load(),
+      this.transactions.load(),
+      this.householdSettings.load(),
+    ]);
+  }
+
+  clearUserData(): void {
+    this.categories.clear();
+    this.transactions.clear();
+    this.householdSettings.clear();
+  }
 }
 
 export const appState = new AppState();

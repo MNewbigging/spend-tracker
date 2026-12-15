@@ -15,3 +15,10 @@ export interface CsvImportDraft {
   allRows: string[][];
   suggestedMapping: CsvColumnMapping;
 }
+
+export interface CsvImportMetadata {
+  sourceFile: string;
+  headers: string[];
+  mapping: CsvColumnMapping;
+  hasHeaderRow: boolean;
+}

@@ -4,21 +4,25 @@ import styles from "./add-category-modal.module.scss";
 
 interface AddCategoryModalProps {
   onClose: () => void;
-  onCreate: (name: string) => Category;
+  onCreate: (name: string) => Promise<Category>;
 }
 
 export function AddCategoryModal({ onClose, onCreate }: AddCategoryModalProps) {
   const [name, setName] = useState("");
   const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
+    setIsSubmitting(true);
     try {
-      onCreate(name);
+      await onCreate(name);
       onClose();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "We couldn't add that category.");
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
@@ -34,11 +38,11 @@ export function AddCategoryModal({ onClose, onCreate }: AddCategoryModalProps) {
         <p className={styles.description}>Create a category that fits how your household spends.</p>
         <form onSubmit={handleSubmit}>
           <label htmlFor="category-name">Category name</label>
-          <input id="category-name" autoFocus maxLength={32} value={name} onChange={(event) => setName(event.target.value)} placeholder="e.g. Eating out" />
+          <input id="category-name" autoFocus maxLength={32} disabled={isSubmitting} value={name} onChange={(event) => setName(event.target.value)} placeholder="e.g. Eating out" />
           {error && <p className={styles.errorMessage} role="alert">{error}</p>}
           <div className={styles.actions}>
-            <button type="button" className={styles.secondaryButton} onClick={onClose}>Cancel</button>
-            <button type="submit" className={styles.primaryButton}>Add category</button>
+            <button type="button" className={styles.secondaryButton} onClick={onClose} disabled={isSubmitting}>Cancel</button>
+            <button type="submit" className={styles.primaryButton} disabled={isSubmitting}>{isSubmitting ? "Adding…" : "Add category"}</button>
           </div>
         </form>
       </section>

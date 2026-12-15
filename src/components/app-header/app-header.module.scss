@@ -8,12 +8,21 @@
 .brandMark span:nth-child(3) { height: 17px; }
 .topbarNote { display: flex; gap: 9px; align-items: center; color: #77847b; font-size: 12px; font-weight: 500; }
 .statusDot { width: 7px; height: 7px; border-radius: 50%; background: #7aaf88; box-shadow: 0 0 0 3px #eef6ef; }
+.accountActions { display: flex; align-items: center; gap: 18px; }
+.userEmail { max-width: 240px; overflow: hidden; color: #77847b; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.signOutButton { padding: 8px 12px; border: 1px solid #dce4dd; border-radius: 8px; background: #fff; color: var(--green); font-size: 12px; font-weight: 650; cursor: pointer; }
+.signOutButton:disabled { opacity: .65; cursor: wait; }
 
 @media (max-width: 760px) {
   .topbar { height: 64px; padding: 0 20px; }
   .topbarNote { font-size: 10px; }
+  .accountActions { gap: 10px; }
+  .userEmail { max-width: 135px; font-size: 11px; }
+  .signOutButton { padding: 7px 9px; }
 }
 @media (max-width: 460px) {
   .topbarNote { gap: 6px; font-size: 0; }
   .statusDot { width: 8px; height: 8px; }
+  .accountActions { gap: 8px; }
+  .userEmail { max-width: 92px; font-size: 10px; }
 }

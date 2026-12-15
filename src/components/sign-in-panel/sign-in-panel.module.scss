@@ -1,0 +1,47 @@
+.signInCard {
+  width: min(100%, 440px);
+  margin: 9vh auto 0;
+  padding: 36px;
+  border: 1px solid #e8ece8;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(38, 57, 44, .08);
+}
+
+.signInCard h1 {
+  margin: 0;
+  color: var(--ink);
+  font: 700 27px 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
+  letter-spacing: -.7px;
+}
+
+.signInCard > p {
+  margin: 10px 0 28px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.signInCard form { display: grid; gap: 10px; }
+.signInCard label { margin-top: 8px; color: #405047; font-size: 13px; font-weight: 650; }
+.signInCard input { width: 100%; min-height: 46px; padding: 0 13px; border: 1px solid #dce4dd; border-radius: 9px; color: var(--ink); }
+.signInCard input:focus { border-color: #87a991; }
+
+.primaryButton {
+  min-height: 47px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--green);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.primaryButton:disabled { opacity: .65; cursor: wait; }
+.errorMessage { margin: 3px 0 0 !important; color: #a23838 !important; font-size: 13px !important; }
+
+@media (max-width: 460px) {
+  .signInCard { margin: 8vh 15px 0; padding: 28px 22px; }
+}

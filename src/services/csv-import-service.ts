@@ -28,7 +28,12 @@ export class CsvImportService {
     hasHeaderRow: boolean,
   ): Transaction[] {
     const rows = draft.allRows.slice(hasHeaderRow ? 1 : 0);
-    const populatedRows = rows.filter((row) => row.some((cell) => cell.trim() !== ""));
+    const populatedRows = rows
+      .map((row, index) => ({
+        row,
+        sourceRowNumber: index + (hasHeaderRow ? 2 : 1),
+      }))
+      .filter(({ row }) => row.some((cell) => cell.trim() !== ""));
     if (!populatedRows.length) throw new Error("No transaction rows were found. Check whether the first row contains headings.");
     if (mapping.date === null || mapping.description === null) {
       throw new Error("Choose the columns that contain the transaction date and description.");
@@ -42,8 +47,8 @@ export class CsvImportService {
 
     const transactions: Transaction[] = [];
     const rowErrors: string[] = [];
-    populatedRows.forEach((row, index) => {
-      const lineNumber = index + (hasHeaderRow ? 2 : 1);
+    populatedRows.forEach(({ row, sourceRowNumber }) => {
+      const lineNumber = sourceRowNumber;
       const date = parseDate(row[mapping.date as number]?.trim() ?? "");
       const description = row[mapping.description as number]?.trim() ?? "";
       const amountPence = readAmount(row, mapping);
@@ -64,7 +69,10 @@ export class CsvImportService {
         description,
         amountPence,
         categoryId: null,
+        source: "csv",
         sourceFile: draft.sourceFile,
+        importBatchId: null,
+        sourceRowNumber,
       });
     });
 
