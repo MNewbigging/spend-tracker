@@ -5,7 +5,6 @@ import { formatMoney } from "../../utils/formatting";
 import { useEventUpdater } from "../hooks/use-event-updater";
 import { CategorySpendingTable } from "../category-spending-table/category-spending-table";
 import { HistoryTransactionTable } from "../history-transaction-table/history-transaction-table";
-import { PayPeriodSettings } from "../pay-period-settings/pay-period-settings";
 import { PeriodNavigation } from "../period-navigation/period-navigation";
 import styles from "./history-page.module.scss";
 
@@ -35,14 +34,6 @@ export function HistoryPage() {
     return () => { active = false; };
   }, [periodOffset, settings.spendingPeriodStartDay, settings.spendingPeriodEndDay, dataVersion, reloadCount]);
 
-  async function handleSaveSettings(startDay: number, endDay: number) {
-    await appState.householdSettings.update({
-      spendingPeriodStartDay: startDay,
-      spendingPeriodEndDay: endDay,
-    });
-    setPeriodOffset(0);
-  }
-
   return (
     <section className={styles.historyPage}>
       <h1 className={styles.visuallyHidden}>Spending history</h1>
@@ -64,14 +55,7 @@ export function HistoryPage() {
             <SummaryCard label="Transactions" value={period.transactions.length.toString()} />
           </div>
 
-          <div className={styles.detailsGrid}>
-            <CategorySpendingTable categories={period.categorySpending} />
-            <PayPeriodSettings
-              startDay={settings.spendingPeriodStartDay}
-              endDay={settings.spendingPeriodEndDay}
-              onSave={handleSaveSettings}
-            />
-          </div>
+          <CategorySpendingTable categories={period.categorySpending} />
 
           <HistoryTransactionTable transactions={period.transactions} periodLabel={period.label} />
         </div>

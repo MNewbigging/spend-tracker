@@ -1,6 +1,6 @@
 import styles from "./app-header.module.scss";
 
-export type AppView = "import" | "history";
+export type AppView = "import" | "history" | "settings";
 
 interface AppHeaderProps {
   userEmail?: string;
@@ -21,6 +21,7 @@ export function AppHeader({ userEmail, isSigningOut = false, onSignOut, activeVi
         <nav className={styles.appNavigation} aria-label="Main navigation">
           <button className={activeView === "import" ? styles.activeNavigation : ""} aria-current={activeView === "import" ? "page" : undefined} onClick={() => onNavigate("import")}>Import</button>
           <button className={activeView === "history" ? styles.activeNavigation : ""} aria-current={activeView === "history" ? "page" : undefined} onClick={() => onNavigate("history")}>History</button>
+          <button className={activeView === "settings" ? styles.activeNavigation : ""} aria-current={activeView === "settings" ? "page" : undefined} onClick={() => onNavigate("settings")}>Settings</button>
         </nav>
       )}
       {onSignOut ? (
